@@ -4,7 +4,7 @@ Sevdiğin kişi için hazırlanmış, kış temalı ve sürpriz hediyelerle dolu
 
 ## 🎁 Oyun ekranı
 
-![Var Mısın Yok Musun? oyun ekranı](assets/oyun-ekrani.webp)
+![Var Mısın Yok Musun? oyun ekranı](oyun-ekrani.webp)
 
 ## 🕹️ Nasıl oynanır?
 
