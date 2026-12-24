@@ -40,4 +40,5 @@ git clone https://github.com/simanurtaslioglu/asksal_varmisinyokmusun.git
 ## 👩‍💻 Geliştirici
 
 **Simanur Taşlıoğlu**  
+**S|Code**
 [GitHub Projesi](https://github.com/simanurtaslioglu/asksal_varmisinyokmusun)
