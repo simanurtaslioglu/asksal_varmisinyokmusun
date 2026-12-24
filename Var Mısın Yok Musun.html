@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Var Mısın Yok Musun</title>
+<meta name="claude:search" content="İki kişilik, Var Mısın Yok Musun tarzı hediye kutusu oyunu. Kutular açılır, bankacı bonus hediye teklif eder, oyuncu teklifi alır ya da devam eder. Turuncu, yumuşak kış temalı.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3e8;--bg2:#ffdcc0;--card:#fffaf5;--ink:#5a3424;--soft:#9a6a55;--or:#f28a45;--or2:#e26a2c;--line:#f8cfae;--snow:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#2b1c17;--bg2:#472a1e;--card:#3a251d;--ink:#ffe9da;--soft:#d9ab92;--line:#6a4030;--snow:#ffe9da}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:500 16px/1.45 Nunito,system-ui,sans-serif;text-align:center}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:.3em 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-20px;color:var(--snow);font-style:normal;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:620px;margin:auto;padding:18px 14px 50px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:20px;margin:14px 0;box-shadow:0 10px 30px #c8642e22}
+button{font:800 16px Nunito,sans-serif;border:0;border-radius:99px;padding:13px 22px;margin:5px;cursor:pointer;background:linear-gradient(#ffa463,var(--or2));color:#fff;box-shadow:0 5px 14px #e26a2c44}
+button.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+input,textarea{font:500 16px Nunito,sans-serif;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);margin:5px 0}
+label{display:block;text-align:left;font-weight:800;margin-top:8px}
+.check{display:flex;gap:10px;align-items:center}.check input{width:20px;height:20px;flex:none;accent-color:var(--or2)}
+.big{font-size:56px}.soft{color:var(--soft)}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<main>
+<header><h1>🧡 Var Mısın Yok Musun? ❄️</h1><div class="soft">Aşksal hediye kutuları</div></header>
+
+<section id="start" class="card">
+  <div class="big">🎁☕🧣</div>
+  <h2>Sana bir sürprizim var, var mısın? 🎁</h2>
+  <p>16 kutu, 16 hediye. Kendi kutunu seç, diğerlerini aç, bankacının bonus tekliflerine karşı koy!</p>
+  <label for="name">Yarışmacının adı</label><input id="name" placeholder="Sevgilim">
+  <label class="check" hidden><input type="checkbox" id="me">Bankacı ben olacağım (teklifi göstermeden önce değiştirebileyim)</label>
+  <p><button id="go">Oyuna başla</button><button class="alt" id="edit" hidden>Hediyeleri düzenle</button></p>
+</section>
+
+<section id="editor" class="card" hidden>
+  <h2>Hediyelerini yaz</h2>
+  <p class="soft">Her satıra bir tane, en küçükten en büyüğe. Yarışmacı görmesin 🤫</p>
+  <label for="gifts">Kutulardaki 16 hediye</label><textarea id="gifts" rows="16"></textarea>
+  <label for="offers">Bankacının bonus teklifleri (en az 3)</label><textarea id="offers" rows="9"></textarea>
+  <p id="err" role="alert"></p>
+  <button id="save">Kaydet</button><button class="alt" id="reset">Hazır listeye dön</button>
+</section>
+
+<style>
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.box{margin:0;padding:0;aspect-ratio:1;border-radius:20px;font:800 24px "Baloo 2",sans-serif;position:relative}
+.box::before{content:"🎀";position:absolute;top:-9px;left:0;right:0;font-size:18px}
+.box:not(:disabled):hover{transform:translateY(-3px) rotate(-2deg)}
+.box:disabled{cursor:default}
+.box.open{background:var(--line);color:var(--soft);box-shadow:none;opacity:.55}.box.open::before{content:""}
+.box.mine{background:var(--card);color:var(--or2);border:3px dashed var(--or2)}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left;font-size:13px}
+#list span{padding:6px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+#list .gone{text-decoration:line-through;opacity:.4}
+</style>
+<section id="game" hidden>
+  <div class="card" aria-live="polite"><h2 id="status"></h2><div id="last" class="soft"></div></div>
+  <div id="grid"></div>
+  <div class="card"><h3>Oyunda kalan hediyeler</h3><div id="list"></div></div>
+  <button class="alt" id="quit">Baştan başla</button>
+</section>
+
+<style>
+#modal{position:fixed;inset:0;background:#4a2414aa;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+#modal>div{width:100%;max-width:420px;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.gift{font:800 24px/1.3 "Baloo 2",sans-serif;color:var(--or2);margin:10px 0}
+</style>
+<div id="modal" role="dialog" aria-modal="true" hidden><div class="card" id="mbody"></div></div>
+</main>
+
+<script>
+const G=["Bir tane sıcacık sarılma", "10 öpücük", "Birlikte vapura binmek", "Köprüye isim yazdırmak", "Bana özel Gebze turu", "Sesli mesaj", "Öpücüklü video", "Bana özel aşk mektubu", "Kız Kulesi gezisi", "Saçımı örmek", "Birlikte masaja gitmek", "Birlikte künefe yemek", "Kakaolu kek yapmak", "Baş başa bir akşam yemeği", "Bir günlük 'sen ne dersen o' kartı", "BÜYÜK SÜRPRİZ: Tatil"];
+const O=["Peluş oyuncak", "Yanarlı dönerli salep içmek", "Arabana sticker yapıştırmak", "Dizine yatıp saç okşama seansı", "Kartopu savaşı", "Sarılıp uyumak", "Bisküvili pasta", "Sana özel sürpriz hediye paketi"];
+const R=[4,3,3,2,1,1];
+const $=i=>document.getElementById(i);
+const store={get(){try{return JSON.parse(localStorage.getItem('vmym2'))}catch(e){return null}},set(){try{localStorage.setItem('vmym2',JSON.stringify(S))}catch(e){}}};
+const fresh=()=>({gifts:G,offers:O,name:'',me:false,view:'start',boxes:[],mine:null,round:0,left:4,last:'',modal:null});
+let S;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const who=()=>esc(S.name||'Sevgilim');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const remaining=()=>S.boxes.filter(b=>!b.open);
+const lastBox=()=>remaining().find((b)=>S.boxes.indexOf(b)!==S.mine);
+
+function render(){
+  for(const v of['start','editor','game'])$(v).hidden=S.view!==v;
+  if(S.view==='game'){
+    $('status').innerHTML=S.mine===null?`${who()}, önce kendi kutunu seç 🎁`:S.left?`${S.left} kutu daha aç`:"Karar zamanı ☎️";
+    $('last').textContent=S.last;
+    $('grid').innerHTML=S.boxes.map((b,i)=>`<button class="box ${b.open?'open':''} ${i===S.mine?'mine':''}" data-i="${i}" ${b.open||i===S.mine||S.modal?'disabled':''} aria-label="Kutu ${i+1}${i===S.mine?' (senin)':''}${b.open?' (açıldı)':''}">${i+1}</button>`).join('');
+    const out=S.boxes.filter(b=>b.open).map(b=>b.g);
+    $('list').innerHTML=S.gifts.map((g,i)=>`<span class="${out.includes(i)?'gone':''}">${esc(g)}</span>`).join('');
+  }
+  modal();store.set();
+}
+
+function makeOffer(){
+  const r=remaining(),avg=r.reduce((s,b)=>s+b.g,0)/r.length/15;
+  const t=avg*(.7+S.round*.07)+(Math.random()-.5)*.2;
+  const i=Math.max(0,Math.min(S.offers.length-1,Math.round(t*(S.offers.length-1))));
+  return S.offers[i];
+}
+
+function modal(){
+  const m=S.modal;$('modal').hidden=!m;if(!m)return;
+  const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
+  let h='';
+  if(m.t==='open')h=`<div class="big">📦</div><h2>${m.n} numaralı kutudan çıkan</h2><div class="gift">${esc(S.gifts[m.g])}</div><p class="soft">Bu hediye oyundan çıktı.</p>${btn('next','Devam')}`;
+  if(m.t==='banker')h=`<div class="big">🤫</div><h2>Telefonu bankacıya ver!</h2><p>${who()} bakmasın. Teklifi istersen değiştir.</p><input id="custom" aria-label="Teklif" value="${esc(m.o)}">${btn('show','Teklifi göster')}`;
+  if(m.t==='offer')h=`<div class="big">☎️</div><h2>Bankacı arıyor...</h2><p>Bonus teklifim:</p><div class="gift">${esc(m.o)}</div><h3>${who()}, var mısın yok musun?</h3>${btn('deal','Yokum, teklifi alıyorum','alt')}${btn('nodeal','Varım, devam!')}`;
+  if(m.t==='swap')h=`<div class="big">🔄</div><h2>Son şans!</h2><p>Geriye iki kutu kaldı. ${S.mine+1} numaralı kutunu ${S.boxes.indexOf(lastBox())+1} numarayla değiştirmek ister misin?</p>${btn('keep','Kutumda kalıyorum')}${btn('swap','Değiştiriyorum','alt')}`;
+  if(m.t==='end')h=`<div class="big">🎉🧡</div><h2>Tebrikler ${who()}!</h2><p>Kazandığın hediye:</p><div class="gift">${esc(m.won)}</div><p class="soft">${esc(m.note)}</p>${btn('again','Bir daha oynayalım')}`;
+  $('mbody').innerHTML=h;
+}
+
+function act(a){
+  const m=S.modal;
+  if(a==='next'){
+    S.modal=null;
+    if(S.left===0){const o=makeOffer();S.modal={t:S.me?'banker':'offer',o}}
+  }
+  if(a==='show')S.modal={t:'offer',o:$('custom').value.trim()||m.o};
+  if(a==='deal')S.modal={t:'end',won:m.o,note:`Senin kutunda şu vardı: ${S.gifts[S.boxes[S.mine].g]}`};
+  if(a==='nodeal'){
+    S.round++;
+    if(S.round>=R.length)S.modal={t:'swap'};
+    else{S.left=R[S.round];S.modal=null;S.last='Cesur karar! Oyun devam ediyor ❄️'}
+  }
+  if(a==='keep'||a==='swap'){
+    const mine=S.boxes[S.mine],other=lastBox(),win=a==='swap'?other:mine,lose=a==='swap'?mine:other;
+    S.modal={t:'end',won:S.gifts[win.g],note:`Diğer kutuda şu vardı: ${S.gifts[lose.g]}`};
+  }
+  if(a==='again'){S.modal=null;S.view='start'}
+  render();
+}
+
+$('mbody').onclick=e=>{const a=e.target.dataset.a;if(a)act(a)};
+$('mbody').oninput=e=>{if(e.target.id==='custom'){S.modal.o=e.target.value;store.set()}};
+$('grid').onclick=e=>{
+  const i=e.target.closest('button')?.dataset.i;if(i===undefined||S.modal)return;
+  if(S.mine===null){S.mine=+i;S.last=`Senin kutun: ${+i+1} numara`}
+  else{const b=S.boxes[i];b.open=true;S.left--;S.modal={t:'open',n:+i+1,g:b.g}}
+  render();
+};
+$('go').onclick=()=>{
+  Object.assign(S,{view:'game',boxes:shuffle([...Array(16).keys()]).map(g=>({g,open:false})),mine:null,round:0,left:R[0],last:'',modal:null});
+  render();
+};
+$('name').oninput=e=>{S.name=e.target.value;store.set()};
+$('me').onchange=e=>{S.me=e.target.checked;store.set()};
+const fill=(g,o)=>{$('gifts').value=g.join('\n');$('offers').value=o.join('\n');$('err').textContent=''};
+$('edit').onclick=()=>{fill(S.gifts,S.offers);S.view='editor';render()};
+$('reset').onclick=()=>fill(G,O);
+$('save').onclick=()=>{
+  const lines=i=>$(i).value.split('\n').map(x=>x.trim()).filter(Boolean),g=lines('gifts'),o=lines('offers');
+  if(g.length!==16||o.length<3){$('err').textContent=`16 hediye (şu an ${g.length}) ve en az 3 teklif (şu an ${o.length}) gerekli.`;return}
+  S.gifts=g;S.offers=o;S.view='start';render();
+};
+$('quit').onclick=()=>{S.view='start';S.modal=null;render()};
+
+for(let i=0;i<30;i++){const f=document.createElement('i');f.textContent='❄';f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*16}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;$('snow').append(f)}
+
+function start(d){
+  const old=d&&d.gifts?d:store.get();
+  S={...fresh(),...(old&&String(old.gifts)===String(G)?old:{}),offers:O,me:false};
+  $('name').value=S.name;$('me').checked=S.me;
+  if(S.view==='editor')S.view='start';
+  render();
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
