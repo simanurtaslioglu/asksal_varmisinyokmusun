@@ -1,54 +1,43 @@
-# asksal_varmisinyokmusun
-🧡 Var Mısın Yok Musun? – Aşksal Hediye Kutuları 🎁
+# 🧡 Var Mısın Yok Musun? – Aşksal Hediye Kutuları ❄️
 
-Sevdiğin kişiyle eğlenceli ve sürprizlerle dolu bir oyun oynamaya hazır mısın?
+Sevdiğin kişi için hazırlanmış, kış temalı ve sürpriz hediyelerle dolu bir **Var Mısın Yok Musun?** oyunu. Oyuncu 16 kutudan birini seçer; diğer kutuları açarak hediyeleri eler ve bankacının bonus teklifleri karşısında karar verir.
 
-Var Mısın Yok Musun?, klasik kutu açma yarışmasından ilham alan, romantik sürprizler ve eğlenceli hediye teklifleriyle tasarlanmış interaktif bir web oyunudur.
+## 🎁 Oyun ekranı
 
-🎮 Oyun Nasıl Oynanır?
+![Var Mısın Yok Musun? oyun ekranı](assets/oyun-ekrani.webp)
 
-1. Oyuncu ismini girerek oyuna başlar.
-2. Toplam 16 kutu arasından kendi kutusunu seçer.
-3. Diğer kutuları belirlenen turlarda açarak içlerindeki hediyeleri ortaya çıkarır.
-4. Belirli turlarda bankacı oyuncuya bonus hediye teklifinde bulunur.
-5. Oyuncu teklifi kabul ederek oyunu bitirebilir veya reddederek devam edebilir.
-6. Finalde kendi kutusunu koruyabilir ya da son kalan kutuyla değiştirebilir.
+## 🕹️ Nasıl oynanır?
 
-Amaç: En güzel hediyeyi kazanmak! 🎉
+1. Yarışmacının adını yazıp **Oyuna başla** butonuna bas.
+2. 16 kutudan birini seç. Bu kutu senin olacak ve oyun boyunca korunacak.
+3. Her turda istenen sayıda diğer kutuyu aç. Açılan kutudaki hediye listeden elenir.
+4. Tur sonunda bankacının bonus teklifini gör. Teklifi kabul edebilir veya oyuna devam edebilirsin.
+5. Son iki kutuya gelindiğinde kendi kutunu tutabilir ya da diğer kutuyla değiştirebilirsin.
+6. Seçiminin sonucunda kazandığın hediye ekranda gösterilir. 🧡
 
-✨ Özellikler
+## ⚙️ Nasıl çalışır?
 
-* 🎀 16 farklı hediye kutusu
-* ☎️ Sürpriz bankacı teklifleri
-* 🎁 Rastgele kutu ve hediye dağılımı
-* 🔄 Son turda kutu değiştirme seçeneği
-* 🧡 Romantik ve eğlenceli oyun konsepti
-* ❄️ Kış temalı görsel tasarım
-* 📱 Mobil cihazlarla uyumlu arayüz
-* 💾 LocalStorage ile oyun durumunu saklama
+- **HTML** oyun ekranını ve kutuları oluşturur.
+- **CSS** turuncu-kahverengi renkleri, hediye kutusu görünümünü ve kar efektini sağlar.
+- **JavaScript** kutuları karıştırır, tur akışını yönetir, hediyeleri ve bankacı tekliflerini gösterir.
+- **LocalStorage** oyun durumunu tarayıcıda saklar.
 
-🛠️ Kullanılan Teknolojiler
+## 🧰 Kullanılan teknolojiler
 
-Teknoloji	Kullanım Alanı
-HTML5	Sayfa yapısı
-CSS3	Tasarım ve animasyonlar
-JavaScript	Oyun mantığı ve etkileşimler
-LocalStorage	Tarayıcıda veri saklama
+- HTML5
+- CSS3
+- JavaScript
+- Web Storage API (LocalStorage)
 
-Proje, HTML, CSS ve JavaScript kodlarının tek bir HTML dosyasında birleştirilmesiyle geliştirilmiştir.
+## ▶️ Nasıl çalıştırılır?
 
-🚀 Nasıl Çalıştırılır?
+Projeyi bilgisayarına indir veya klonla. Ardından `index.html` dosyasını bir web tarayıcısında aç. Kurulum gerektirmez.
 
-1. Bu GitHub deposunu bilgisayarına indir.
-2. index.html dosyasını bir tarayıcıda aç.
-3. Oyuna başla ve sürprizlerin tadını çıkar!
+```bash
+git clone https://github.com/simanurtaslioglu/asksal_varmisinyokmusun.git
+```
 
-💻 Proje
+## 👩‍💻 Geliştirici
 
-Geliştirici: Simanur Taşlıoğlu
-
-GitHub: asksal_varmisinyokmusun
-
-⸻
-
-Bir kutu, bir sürpriz, bolca heyecan… Peki, var mısın yok musun? 🧡
+**Simanur Taşlıoğlu**  
+[GitHub Projesi](https://github.com/simanurtaslioglu/asksal_varmisinyokmusun)
