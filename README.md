@@ -16,20 +16,6 @@ Var Mısın Yok Musun?, klasik kutu açma yarışmasından ilham alan, romantik 
 
 Amaç: En güzel hediyeyi kazanmak! 🎉
 
-🔄 Oyun Akışı
-
-flowchart TD
-    A["🎁 Oyuna Başla"] --> B["16 Kutudan Birini Seç"]
-    B --> C["Diğer Kutuları Aç"]
-    C --> D["☎️ Bankacı Teklifi"]
-    D --> E{"Teklif Kabul mü?"}
-    E -->|Evet| F["🏆 Teklifi Kazan"]
-    E -->|Hayır| G{"Son Tura Gelindi mi?"}
-    G -->|Hayır| C
-    G -->|Evet| H["🔄 Kutunu Koru veya Değiştir"]
-    H --> I["🎉 Kazandığın Hediyeyi Gör"]
-    F --> I
-
 ✨ Özellikler
 
 * 🎀 16 farklı hediye kutusu
